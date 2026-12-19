@@ -12,6 +12,14 @@ public class NetworkLauncher : MonoBehaviour, INetworkRunnerCallbacks
     [Header("Header")]
     [SerializeField]
     private SceneRef level0;
+    [SerializeField]
+    private SceneRef lobby;
+
+    //Code xu ly Player
+    [Header("Player Prefab")]
+    [SerializeField]
+    private NetworkPrefabRef _playerPrefab;
+    private Dictionary<PlayerRef, NetworkObject> _spawnedCharacters = new Dictionary<PlayerRef, NetworkObject>();
     
 
     public void Onclick_StartGame()
@@ -32,14 +40,43 @@ public class NetworkLauncher : MonoBehaviour, INetworkRunnerCallbacks
         DontDestroyOnLoad(gameObject);
     }
 
+    //Code nay de sinh player
+    private void SpawnPlayer(NetworkRunner runner, PlayerRef player)
+    {
+        if (_spawnedCharacters.ContainsKey(player)) return;
+        // Lay vi tri spawn
+        Transform sp = SpawnPointManager.Instance.GetSpawnPoint(player.RawEncoded);
+        Vector3 spawnPos = sp.position;
+        Quaternion spawnRot = sp.rotation;
+
+        //Spawn Player
+        NetworkObject playerObj = runner.Spawn(
+            _playerPrefab, 
+            spawnPos, 
+            spawnRot, 
+            player);
+
+        //Save to Dictionary
+        _spawnedCharacters.Add(player, playerObj);
+    }
+
     public void OnSceneLoadStart(NetworkRunner runner)
     {
-       
+        if (runner.IsServer)
+        {
+            _spawnedCharacters.Clear();
+        }
     }
 
     public void OnSceneLoadDone(NetworkRunner runner)
     {
-       
+        if (runner.IsServer && SceneManager.GetActiveScene().buildIndex != lobby.AsIndex)
+        {
+            foreach (var player in runner.ActivePlayers)
+            {
+                SpawnPlayer(runner, player);
+            }
+        }
     }
 
 
@@ -51,12 +88,23 @@ public class NetworkLauncher : MonoBehaviour, INetworkRunnerCallbacks
     
     public void OnPlayerJoined(NetworkRunner runner, PlayerRef player)
     {
-
+        if (runner.IsServer && SceneManager.GetActiveScene().buildIndex != lobby.AsIndex)
+        {
+            SpawnPlayer(runner, player);
+        }
     }
 
     public void OnPlayerLeft(NetworkRunner runner, PlayerRef player)
     {
-      
+        if (runner.IsServer)
+        {
+            if (_spawnedCharacters.TryGetValue(player, out NetworkObject obj))
+            {
+                runner.Despawn(obj);
+                _spawnedCharacters.Remove(player);
+            }
+        }
+        
     }
 
     public void OnConnectedToServer(NetworkRunner runner)

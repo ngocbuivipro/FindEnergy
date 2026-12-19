@@ -167,6 +167,10 @@ MonoBehaviour:
   _runner: {fileID: 286919902}
   level0:
     RawValue: 2
+  lobby:
+    RawValue: 1
+  _playerPrefab:
+    RawGuidValue: 0595c2b81d12cb9409f2ca3b0e060eecl
 --- !u!114 &286919902
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -404,7 +408,11 @@ MonoBehaviour:
         m_SelectedSource:
           rid: -2
         m_Provider2DCache:
-          rid: -2
+          rid: 5692952785838669909
+    - rid: 5692952785838669909
+      type: {class: 'Provider2DCache`1[[UnityEngine.Rendering.Universal.Light2DProvider, Unity.RenderPipelines.Universal.2D.Runtime]]', ns: UnityEngine.Rendering.Universal, asm: Unity.RenderPipelines.Universal.2D.Runtime}
+      data:
+        m_Cache: []
 --- !u!4 &619394802
 Transform:
   m_ObjectHideFlags: 0
