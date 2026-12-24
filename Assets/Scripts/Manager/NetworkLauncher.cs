@@ -82,7 +82,11 @@ public class NetworkLauncher : MonoBehaviour, INetworkRunnerCallbacks
 
     public void OnInput(NetworkRunner runner, NetworkInput input)
     {
-
+        PlayerInputData data = new PlayerInputData()
+        {
+            MoveX = Input.GetAxisRaw("Horizontal")
+        };
+        input.Set(data);
     }
 
     

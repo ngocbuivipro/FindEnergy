@@ -105,6 +105,7 @@ GameObject:
   - component: {fileID: 1989887506581542258}
   - component: {fileID: 1494952358801283787}
   - component: {fileID: 1806149612557734293}
+  - component: {fileID: 8760824697504509616}
   m_Layer: 6
   m_Name: Player
   m_TagString: Player
@@ -192,6 +193,7 @@ MonoBehaviour:
   NestedObjects: []
   NetworkedBehaviours:
   - {fileID: 1806149612557734293}
+  - {fileID: 8760824697504509616}
   ForceRemoteRenderTimeframe: 0
 --- !u!50 &1494952358801283787
 Rigidbody2D:
@@ -243,3 +245,17 @@ MonoBehaviour:
     Position: 0.01
     Rotation: 0.01
     Scale: 0.01
+--- !u!114 &8760824697504509616
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9073697952712357333}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 290f53b8cca5f4c459a22f879fa0d94c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerController
+  moveSpeed: 6
+  sprite: {fileID: 1203279577257863644}
