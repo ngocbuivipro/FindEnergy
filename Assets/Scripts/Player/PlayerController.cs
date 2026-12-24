@@ -20,6 +20,18 @@ public class PlayerController : NetworkBehaviour
     [Networked] private NetworkBool IsFacingRightNet { get; set; }
 
 
+    //Jump
+    [Header("Jump")]
+    [SerializeField]
+    private float jumpForce = 12f;
+    [SerializeField]
+    private Vector2 groundCheckOffset = new(0, 0.5f);
+    [SerializeField]
+    private Vector2 groundCheckSize = new(0.5f, 0.1f);
+    [SerializeField]
+    private LayerMask groundLayer;
+    private bool groundedLocal;
+    private bool jumpPressedPrev;
 
     public override void Spawned()
     {
@@ -33,7 +45,10 @@ public class PlayerController : NetworkBehaviour
     public override void FixedUpdateNetwork()
     {
         if (!GetInput<PlayerInputData>(out var input)) return;
+
+        CheckGroundedState();
         ApplyMove(input);
+        ApplyJump(input);
         UpdateFacingVisual(input);
     }
 
@@ -56,18 +71,49 @@ public class PlayerController : NetworkBehaviour
         {
             IsFacingRightNet = true;
         } 
-        else if (input.MoveX < InputDeadZone)
+        else if (input.MoveX < -InputDeadZone)
         {
             IsFacingRightNet = false;
         }
     }
-
-    private void ApplyFacingVisual()
+        private void ApplyFacingVisual()
     {
         if (!sprite) return;
         float dir = IsFacingRightNet ? 1f : -1f;
         Vector3 s = sprite.localScale;
         s.x = Mathf.Abs(s.x) * dir;
-        sprite.localScale = s;  
+        sprite.localScale = s;
+    }
+
+    //Check Ground
+    private void CheckGroundedState()
+    {
+        groundedLocal = false;
+        Vector2 pos = (Vector2)transform.position + groundCheckOffset;
+        Collider2D hit = Runner.GetPhysicsScene2D().OverlapBox(pos, groundCheckSize, 0, groundLayer);
+        if (!hit || hit.attachedRigidbody == rb)
+        {
+            return;
+        }
+        groundedLocal = true;
+    }
+
+    //Jump
+    private void ApplyJump(PlayerInputData input)
+    {
+        bool justPressed = input.JumpPressed && !jumpPressedPrev;
+        jumpPressedPrev = input.JumpPressed;
+        if (justPressed && groundedLocal)
+        {
+            rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpForce);
+            groundedLocal = false;
+        }
+    }
+
+    //Debug
+    private void OnDrawGizmos()
+    {
+        Gizmos.color = Color.red;
+        Gizmos.DrawWireCube(transform.position + (Vector3)groundCheckOffset, groundCheckSize);
     }
 }

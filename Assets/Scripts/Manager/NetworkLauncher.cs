@@ -84,7 +84,8 @@ public class NetworkLauncher : MonoBehaviour, INetworkRunnerCallbacks
     {
         PlayerInputData data = new PlayerInputData()
         {
-            MoveX = Input.GetAxisRaw("Horizontal")
+            MoveX = Input.GetAxisRaw("Horizontal"),
+            JumpPressed = Input.GetKey(KeyCode.Space)
         };
         input.Set(data);
     }
@@ -129,7 +130,7 @@ public class NetworkLauncher : MonoBehaviour, INetworkRunnerCallbacks
     public void OnUserSimulationMessage(NetworkRunner runner, SimulationMessagePtr message) { }
     public void OnSessionListUpdated(NetworkRunner runner, List<SessionInfo> sessionList) { }
     public void OnCustomAuthenticationResponse(NetworkRunner runner, Dictionary<string, object> data) { }
-    public void OnHostMigration(NetworkRunner runner, HostMigrationToken hostMigrationToken) { }
+    public void OnHostMigration(NetworkRunner runner,HostMigrationToken hostMigrationToken) { }
     public void OnObjectExitAOI(NetworkRunner runner, NetworkObject obj, PlayerRef player) { }
     public void OnObjectEnterAOI(NetworkRunner runner, NetworkObject obj, PlayerRef player) { }
     public void OnReliableDataReceived(NetworkRunner runner, PlayerRef player, ReliableKey key, System.ArraySegment<byte> data) { }
