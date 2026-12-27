@@ -3,6 +3,7 @@ using Fusion;
 using Fusion.Sockets;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using TMPro;
 
 public class NetworkLauncher : MonoBehaviour, INetworkRunnerCallbacks
 {
@@ -20,6 +21,10 @@ public class NetworkLauncher : MonoBehaviour, INetworkRunnerCallbacks
     [SerializeField]
     private NetworkPrefabRef _playerPrefab;
     private Dictionary<PlayerRef, NetworkObject> _spawnedCharacters = new Dictionary<PlayerRef, NetworkObject>();
+
+    //Handle Annoucment
+    [SerializeField]
+    private TextMeshProUGUI serverMessText;
     
 
     public void Onclick_StartGame()
@@ -29,14 +34,23 @@ public class NetworkLauncher : MonoBehaviour, INetworkRunnerCallbacks
 
     async void StartGame(GameMode mode)
     {
+        SetStatus("Loading...", Color.yellow);
         _runner.ProvideInput = true;
         _runner.AddCallbacks(this);
+        var result = 
         await _runner.StartGame(new StartGameArgs()
         {
             GameMode = mode,
             SessionName = "MyGame",
             Scene = level0
         });
+        if (!result.Ok)
+        {
+            SetStatus("Failed to join room: " + result.ShutdownReason, Color.red);
+        } else
+        {
+            SetStatus("Joined room successfully!", Color.green);
+        }
         DontDestroyOnLoad(gameObject);
     }
 
@@ -119,7 +133,10 @@ public class NetworkLauncher : MonoBehaviour, INetworkRunnerCallbacks
 
     public void OnShutdown(NetworkRunner runner, ShutdownReason shutdownReason)
     {
-
+        if (shutdownReason != ShutdownReason.Ok)
+        {
+            SetStatus("Room is full or connection failed", Color.red);
+        }
     }
 
     //callback khac
@@ -135,4 +152,11 @@ public class NetworkLauncher : MonoBehaviour, INetworkRunnerCallbacks
     public void OnObjectEnterAOI(NetworkRunner runner, NetworkObject obj, PlayerRef player) { }
     public void OnReliableDataReceived(NetworkRunner runner, PlayerRef player, ReliableKey key, System.ArraySegment<byte> data) { }
     public void OnReliableDataProgress(NetworkRunner runner, PlayerRef player, ReliableKey key, float progress) { }
+
+    //SET MESS TEXT
+    private void SetStatus(string message, Color color)
+    {
+        serverMessText.text = message;
+        serverMessText.color = color;
+    }
 }
