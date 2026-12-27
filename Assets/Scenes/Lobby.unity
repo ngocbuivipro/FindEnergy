@@ -173,6 +173,7 @@ MonoBehaviour:
     RawValue: 1
   _playerPrefab:
     RawGuidValue: 0595c2b81d12cb9409f2ca3b0e060eecl
+  serverMessText: {fileID: 1950612624}
 --- !u!114 &286919902
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1026,8 +1027,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: -153}
-  m_SizeDelta: {x: 200, y: 50}
+  m_AnchoredPosition: {x: 1.69, y: -159.45}
+  m_SizeDelta: {x: 1079.3, y: 65.89}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1950612624
 MonoBehaviour:
@@ -1115,7 +1116,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: -120.38316, y: 0, z: -131.8711, w: 0}
+  m_margin: {x: 0.70622253, y: 0, z: 2.9464266, w: 0}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0
