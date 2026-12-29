@@ -59,6 +59,11 @@ public class PlayerController : NetworkBehaviour
         {
             IsFacingRightNet = true;
         }
+        if (Object.HasInputAuthority)
+        {
+            var cam = Camera.main?.GetComponent<CameraFollow>();
+            if (cam) cam.SetTarget(transform);
+        }
         var sr = GetComponentInChildren<SpriteRenderer>();
         if (sr != null)
         {
