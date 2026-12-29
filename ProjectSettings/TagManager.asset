@@ -47,6 +47,12 @@ TagManager:
   - name: UI
     uniqueID: 745824913
     locked: 0
+  - name: Ground
+    uniqueID: 1088864401
+    locked: 0
+  - name: Decor
+    uniqueID: 1010243971
+    locked: 0
   m_RenderingLayers:
   - Default
   m_MigratedRenderPipelines: []
