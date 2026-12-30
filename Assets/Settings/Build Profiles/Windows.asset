@@ -28,6 +28,18 @@ MonoBehaviour:
   - m_enabled: 1
     m_path: Assets/Scenes/Level0.unity
     m_guid: 26603f3f47d61334aa4f84f6a13de070
+  - m_enabled: 1
+    m_path: Assets/Scenes/Level1.unity
+    m_guid: dd5aae66fea588b499a74f257d9541d3
+  - m_enabled: 1
+    m_path: Assets/Scenes/Level2.unity
+    m_guid: a6027ca8af61d0a42aae5f5efd403044
+  - m_enabled: 1
+    m_path: Assets/Scenes/Level3.unity
+    m_guid: 35a95c932f094f24ba29a0616b7a2256
+  - m_enabled: 1
+    m_path: Assets/Scenes/Win.unity
+    m_guid: 62a0a1ef74f2fa9428be2a2b1e7ea709
   m_HasScriptingDefines: 0
   m_ScriptingDefines: []
   m_PlayerSettingsYaml:
